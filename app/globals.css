@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf8f4;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4742;
+  --accent: #2b4570;
+  --accent-soft: #e9edf3;
+  --rule: #d8d3c8;
+  --warn: #b8803a;
+  --fail: #a23b3b;
+  --pass: #2f6b4f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-rule: var(--rule);
+  --color-warn: var(--warn);
+  --color-fail: var(--fail);
+  --color-pass: var(--pass);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b3aea2;
+}
+
+/* The resume preview page itself — mimics paper, used for export too */
+.resume-page {
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
